@@ -5,30 +5,40 @@ extends Area2D
 @onready var npc = $NPC
 
 var jugador_cerca = false
+var dialogo_zorro = false
 
 func _ready():
 	icono_pregunta.visible = true
 	icono_f.visible = false
-	
-	npc.play()
+
+	npc.play("default")
 	icono_pregunta.play()
 	icono_f.play()
 
-# ¡Revisa que esta línea tenga la flechita o ícono verde al lado!
+
+func _process(_delta):
+	if dialogo_zorro and not Global.hay_dialogo_activo():
+		dialogo_zorro = false
+		npc.play("default")
+
+
 func _on_body_entered(body):
-	if body.name == "Jugador": 
+	if body.name == "Jugador":
 		jugador_cerca = true
 		icono_pregunta.visible = false
 		icono_f.visible = true
 
-# ¡Revisa que esta línea también tenga el ícono verde al lado!
+
 func _on_body_exited(body):
 	if body.name == "Jugador":
 		jugador_cerca = false
 		icono_pregunta.visible = true
 		icono_f.visible = false
 
+
 func _unhandled_input(event):
 	if jugador_cerca and not Global.hay_dialogo_activo() and event.is_action_pressed("interactuar"):
-		Global.mostrar_dialogo("inicio_recepcionista")
+		dialogo_zorro = true
+		npc.play("hablando")
+		Global.mostrar_dialogo("inicio_zorro")
 		get_viewport().set_input_as_handled()

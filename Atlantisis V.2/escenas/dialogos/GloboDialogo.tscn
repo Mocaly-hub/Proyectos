@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_a8ve6"]
 [ext_resource type="Texture2D" uid="uid://bkwcllsemy073" path="res://Assets/NPC, adorno dialogo y enemigo/01_panel_dialogo.png" id="2_kmygl"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_72ixx"]
-[ext_resource type="Texture2D" uid="uid://btvfpscowb48r" path="res://Assets/NPC, adorno dialogo y enemigo/NPCs/secretaria_portrait.png" id="3_r5ei8"]
 [ext_resource type="Texture2D" uid="uid://bfesnuv5rwg05" path="res://Assets/NPC, adorno dialogo y enemigo/02_marco_retrato.png" id="3_wqs7j"]
+[ext_resource type="Texture2D" uid="uid://crrg44k6htmcs" path="res://Assets/Extras/NPC/zorro/retrato_zorro_74x114.png" id="3_xuy0f"]
 [ext_resource type="Texture2D" uid="uid://dpqk64h57y002" path="res://Assets/NPC, adorno dialogo y enemigo/05_linea_nombre.png" id="4_v42gu"]
 [ext_resource type="Texture2D" uid="uid://5achex4nlhb0" path="res://Assets/NPC, adorno dialogo y enemigo/06_divisor_vertical.png" id="5_odc0r"]
 [ext_resource type="FontFile" uid="uid://dec4ihlhtvkon" path="res://Assets/Fonts/DejaVuSerif-Bold.ttf" id="6_wbrl0"]
@@ -76,11 +76,6 @@ PanelContainer/styles/panel = SubResource("StyleBoxFlat_qkmqt")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k8si3"]
 texture = ExtResource("2_kmygl")
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_efrg5"]
-resource_local_to_scene = true
-atlas = ExtResource("3_r5ei8")
-region = Rect2(14, 16, 74, 116)
 
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
@@ -201,7 +196,7 @@ offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = SubResource("AtlasTexture_efrg5")
+texture = ExtResource("3_xuy0f")
 expand_mode = 1
 stretch_mode = 6
 

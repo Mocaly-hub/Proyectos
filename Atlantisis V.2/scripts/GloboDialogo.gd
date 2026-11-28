@@ -41,6 +41,7 @@ var tiempo_retrato: float = 0.0
 var personaje_retrato: String = ""
 var recorte_retrato: Rect2
 var fotograma_retrato: int = -1
+var ancho_fotograma_retrato: float = 100.0
 var textura_retrato: AtlasTexture
 
 @onready var retrato: TextureRect = $Balloon/MarginContainer/PanelContainer/MarginContainer/HBoxContainer/TextureRect/Retrato
@@ -199,6 +200,7 @@ func apply_dialogue_line() -> void:
 func _actualizar_retrato(personaje: String) -> void:
 	var rutas = {
 		"Recepcionista": "res://Assets/NPC, adorno dialogo y enemigo/NPCs/secretaria_portrait.png",
+		"Zorro": "res://Dialogos/retrato_zorro_74x114.png",
 		"Heroe": "res://Assets/NPC, adorno dialogo y enemigo/NPCs/hero_portrait.png",
 		"Héroe": "res://Assets/NPC, adorno dialogo y enemigo/NPCs/hero_portrait.png",
 		"Aldeano": "res://Assets/NPC, adorno dialogo y enemigo/NPCs/npc_portrait_01.png"
@@ -209,8 +211,12 @@ func _actualizar_retrato(personaje: String) -> void:
 	# Cada tira tiene cuatro celdas de 100 px. Recortamos el margen transparente
 	# de cada personaje para que la imagen llene el hueco de su marco.
 	recorte_retrato = Rect2(12, 14, 76, 120)
+	ancho_fotograma_retrato = 100.0
 	if personaje == "Recepcionista":
 		recorte_retrato = Rect2(14, 16, 74, 116)
+	elif personaje == "Zorro":
+		recorte_retrato = Rect2(0, 0, 74, 114)
+		ancho_fotograma_retrato = 74.0
 	textura_retrato = AtlasTexture.new()
 	textura_retrato.atlas = load(rutas[personaje])
 	textura_retrato.region = recorte_retrato
@@ -231,7 +237,7 @@ func _animar_retrato(delta: float) -> void:
 	if fotograma != fotograma_retrato:
 		fotograma_retrato = fotograma
 		var region: Rect2 = recorte_retrato
-		region.position.x += fotograma * 100.0
+		region.position.x += fotograma * ancho_fotograma_retrato
 		textura_retrato.region = region
 
 

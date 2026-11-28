@@ -47,31 +47,8 @@ func _on_salir_pressed() -> void:
 	get_tree().quit()
 
 
-# =========================================================================
-# CONTROL DEL BOTÓN DE LA TRIVIA
-# =========================================================================
-# Esta función se activa automáticamente cuando el jugador hace clic
-# en la pestaña "📝 Responder Trivia" que aparece en la pantalla.
-# =========================================================================
-func _on_boton_trivia_pressed():
-	if Global.hay_dialogo_activo():
-		return
-	# 1. Ocultamos el botón para que no se quede dibujado encima de las preguntas
-	Global.ocultar_boton_trivia()
-	
-	# 2. Reiniciamos el contador de fallos para que empiece limpio el intento
-	Global.fallos = 0
-	
-	# 3. Congelamos las físicas y el movimiento del personaje usando la función Global
-	Global.congelar_juego()
-	
-	# 4. Abrimos el diálogo directamente en la primera pregunta (saltándonos la confirmación inicial)
-	Global.mostrar_dialogo("pregunta_1")
-
-
 func _on_boton_reiniciar_pressed():
 	get_tree().paused = false # ¡MUY IMPORTANTE despausar el motor primero!
-	Global.reset_monedas_nivel()
 	get_tree().reload_current_scene() # Recarga el mapa desde cero con 100 de vida
 
 
