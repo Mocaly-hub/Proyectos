@@ -1,0 +1,868 @@
+[gd_scene format=3 uid="uid://b214t5trndxas"]
+
+[ext_resource type="Texture2D" uid="uid://dhv56bid0fssi" path="res://Assets/Enemigos/ZombiBosque/atacar.png" id="1_7dfpq"]
+[ext_resource type="Script" uid="uid://d2cefvldmyo80" path="res://scripts/Zombie.gd" id="1_f2uvp"]
+[ext_resource type="Texture2D" uid="uid://bpifhhpjwqwj0" path="res://Assets/Enemigos/ZombiBosque/caminar.png" id="2_f2uvp"]
+[ext_resource type="Texture2D" uid="uid://byoc3ilp4oj1s" path="res://Assets/Enemigos/ZombiBosque/derribado.png" id="3_5ha18"]
+[ext_resource type="Texture2D" uid="uid://beqfdl54hu3ee" path="res://Assets/Enemigos/ZombiBosque/herido.png" id="4_vln3g"]
+[ext_resource type="Texture2D" uid="uid://dulo3ludrayih" path="res://Assets/Enemigos/ZombiBosque/explosion_muerte.png" id="5_ymkbr"]
+
+[ext_resource type="AudioStream" path="res://Assets/Sonidos/Combate/explosion_suave.ogg" id="audio_SonidoMuerte"]
+
+[ext_resource type="AudioStream" path="res://Assets/Sonidos/Combate/impacto.ogg" id="audio_SonidoImpacto"]
+
+
+[ext_resource type="AudioStream" path="res://Assets/Sonidos/Combate/zombi_ataque.ogg" id="audio_SonidoAtaque"]
+
+[ext_resource type="AudioStream" path="res://Assets/Sonidos/Combate/zombi_pasos.ogg" id="pasos"]
+[ext_resource type="AudioStream" path="res://Assets/Sonidos/Combate/zombi_grunido.ogg" id="grunido"]
+
+[ext_resource type="Script" path="res://scripts/Pasos.gd" id="pasos_script"]
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_abajo_0"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(55, 11, 194, 291)
+margin = Rect2(90, 61, 190, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_abajo_1"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(358, 10, 207, 292)
+margin = Rect2(80, 60, 177, 92)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_abajo_2"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(671, 11, 215, 290)
+margin = Rect2(80, 62, 169, 94)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_abajo_3"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(997, 10, 194, 292)
+margin = Rect2(92, 60, 190, 92)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_arriba_0"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(58, 955, 189, 288)
+margin = Rect2(93, 64, 195, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_arriba_1"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(365, 950, 208, 293)
+margin = Rect2(86, 59, 176, 91)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_arriba_2"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(676, 950, 209, 293)
+margin = Rect2(84, 59, 175, 91)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_arriba_3"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(1000, 952, 186, 291)
+margin = Rect2(95, 61, 198, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_derecha_0"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(66, 634, 169, 296)
+margin = Rect2(101, 56, 215, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_derecha_1"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(358, 627, 200, 303)
+margin = Rect2(80, 49, 184, 81)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_derecha_2"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(678, 627, 234, 302)
+margin = Rect2(86, 50, 150, 82)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_derecha_3"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(1006, 636, 169, 294)
+margin = Rect2(101, 58, 215, 90)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_izquierda_0"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(65, 320, 178, 296)
+margin = Rect2(100, 56, 206, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_izquierda_1"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(372, 321, 193, 295)
+margin = Rect2(94, 57, 191, 89)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_izquierda_2"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(639, 319, 235, 297)
+margin = Rect2(48, 55, 149, 87)
+
+[sub_resource type="AtlasTexture" id="Atlas_atacar_izquierda_3"]
+atlas = ExtResource("1_7dfpq")
+region = Rect2(997, 323, 178, 293)
+margin = Rect2(92, 59, 206, 91)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_abajo_0"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(82, 14, 159, 285)
+margin = Rect2(117, 67, 225, 99)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_abajo_1"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(396, 24, 149, 275)
+margin = Rect2(118, 77, 235, 109)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_abajo_2"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(706, 16, 154, 284)
+margin = Rect2(114, 68, 230, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_abajo_3"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(1025, 24, 147, 276)
+margin = Rect2(120, 76, 237, 108)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_arriba_0"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(77, 957, 155, 282)
+margin = Rect2(112, 70, 229, 102)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_arriba_1"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(395, 969, 151, 270)
+margin = Rect2(116, 82, 233, 114)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_arriba_2"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(706, 956, 154, 283)
+margin = Rect2(114, 69, 230, 101)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_arriba_3"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(1023, 966, 152, 272)
+margin = Rect2(118, 80, 232, 112)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_derecha_0"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(78, 640, 159, 285)
+margin = Rect2(113, 67, 225, 99)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_derecha_1"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(398, 652, 146, 273)
+margin = Rect2(120, 79, 238, 111)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_derecha_2"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(706, 639, 152, 285)
+margin = Rect2(114, 67, 232, 99)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_derecha_3"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(1025, 652, 145, 271)
+margin = Rect2(120, 81, 239, 113)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_izquierda_0"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(74, 323, 165, 290)
+margin = Rect2(109, 62, 219, 94)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_izquierda_1"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(394, 331, 153, 282)
+margin = Rect2(116, 70, 231, 102)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_izquierda_2"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(713, 324, 147, 289)
+margin = Rect2(122, 63, 237, 95)
+
+[sub_resource type="AtlasTexture" id="Atlas_caminar_izquierda_3"]
+atlas = ExtResource("2_f2uvp")
+region = Rect2(1028, 331, 146, 282)
+margin = Rect2(123, 70, 238, 102)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_abajo_0"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(97, 22, 147, 271)
+margin = Rect2(132, 81, 237, 113)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_abajo_1"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(401, 52, 147, 241)
+margin = Rect2(122, 111, 237, 143)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_abajo_2"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(686, 93, 203, 200)
+margin = Rect2(94, 152, 181, 184)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_abajo_3"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(977, 133, 246, 161)
+margin = Rect2(72, 191, 138, 223)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_arriba_0"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(92, 954, 155, 274)
+margin = Rect2(127, 78, 229, 110)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_arriba_1"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(384, 982, 164, 246)
+margin = Rect2(106, 106, 220, 138)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_arriba_2"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(669, 1026, 190, 208)
+margin = Rect2(78, 144, 194, 176)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_arriba_3"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(975, 1070, 234, 160)
+margin = Rect2(70, 192, 150, 224)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_derecha_0"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(95, 642, 145, 274)
+margin = Rect2(130, 78, 239, 110)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_derecha_1"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(379, 673, 176, 242)
+margin = Rect2(100, 110, 208, 142)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_derecha_2"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(663, 716, 207, 200)
+margin = Rect2(72, 152, 177, 184)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_derecha_3"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(966, 752, 242, 164)
+margin = Rect2(61, 188, 142, 220)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_izquierda_0"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(95, 327, 146, 278)
+margin = Rect2(130, 74, 238, 106)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_izquierda_1"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(378, 360, 179, 245)
+margin = Rect2(100, 107, 205, 139)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_izquierda_2"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(657, 408, 231, 197)
+margin = Rect2(66, 155, 153, 187)
+
+[sub_resource type="AtlasTexture" id="Atlas_derribado_izquierda_3"]
+atlas = ExtResource("3_5ha18")
+region = Rect2(952, 441, 272, 164)
+margin = Rect2(47, 188, 112, 220)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_abajo_0"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(79, 17, 163, 283)
+margin = Rect2(114, 69, 221, 101)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_abajo_1"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(374, 9, 192, 291)
+margin = Rect2(96, 61, 192, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_abajo_2"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(708, 17, 169, 283)
+margin = Rect2(116, 69, 215, 101)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_abajo_3"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(1020, 18, 163, 282)
+margin = Rect2(115, 70, 221, 102)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_arriba_0"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(83, 959, 155, 282)
+margin = Rect2(118, 70, 229, 102)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_arriba_1"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(370, 953, 209, 288)
+margin = Rect2(92, 64, 175, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_arriba_2"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(701, 960, 173, 281)
+margin = Rect2(110, 71, 211, 103)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_arriba_3"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(1016, 960, 168, 281)
+margin = Rect2(111, 71, 216, 103)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_derecha_0"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(81, 645, 151, 285)
+margin = Rect2(116, 67, 233, 99)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_derecha_1"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(375, 637, 196, 291)
+margin = Rect2(96, 61, 188, 93)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_derecha_2"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(701, 647, 167, 281)
+margin = Rect2(110, 71, 217, 103)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_derecha_3"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(1017, 648, 159, 280)
+margin = Rect2(112, 72, 225, 104)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_izquierda_0"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(85, 332, 158, 284)
+margin = Rect2(120, 68, 226, 100)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_izquierda_1"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(374, 321, 198, 294)
+margin = Rect2(96, 58, 186, 90)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_izquierda_2"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(701, 332, 169, 282)
+margin = Rect2(110, 70, 215, 102)
+
+[sub_resource type="AtlasTexture" id="Atlas_herido_izquierda_3"]
+atlas = ExtResource("4_vln3g")
+region = Rect2(1024, 333, 154, 282)
+margin = Rect2(119, 70, 230, 102)
+
+[sub_resource type="AtlasTexture" id="Atlas_explosion_0"]
+atlas = ExtResource("5_ymkbr")
+region = Rect2(164, 168, 117, 114)
+margin = Rect2(198, 234, 395, 398)
+
+[sub_resource type="AtlasTexture" id="Atlas_explosion_1"]
+atlas = ExtResource("5_ymkbr")
+region = Rect2(543, 122, 234, 212)
+margin = Rect2(134, 188, 278, 300)
+
+[sub_resource type="AtlasTexture" id="Atlas_explosion_2"]
+atlas = ExtResource("5_ymkbr")
+region = Rect2(925, 61, 350, 312)
+margin = Rect2(72, 127, 162, 200)
+
+[sub_resource type="AtlasTexture" id="Atlas_explosion_3"]
+atlas = ExtResource("5_ymkbr")
+region = Rect2(1368, 55, 346, 318)
+margin = Rect2(72, 121, 166, 194)
+
+[sub_resource type="AtlasTexture" id="Atlas_explosion_4"]
+atlas = ExtResource("5_ymkbr")
+region = Rect2(54, 506, 329, 295)
+margin = Rect2(88, 128, 183, 217)
+
+[sub_resource type="AtlasTexture" id="Atlas_explosion_5"]
+atlas = ExtResource("5_ymkbr")
+region = Rect2(533, 536, 265, 262)
+margin = Rect2(124, 158, 247, 250)
+
+[sub_resource type="AtlasTexture" id="Atlas_explosion_6"]
+atlas = ExtResource("5_ymkbr")
+region = Rect2(997, 550, 206, 190)
+margin = Rect2(144, 172, 306, 322)
+
+[sub_resource type="AtlasTexture" id="Atlas_explosion_7"]
+atlas = ExtResource("5_ymkbr")
+region = Rect2(1500, 603, 83, 117)
+margin = Rect2(204, 226, 429, 395)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qt3ek"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_abajo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_abajo_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_abajo_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_abajo_3")
+}],
+"loop": 0,
+"name": &"atacar_abajo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_arriba_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_arriba_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_arriba_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_arriba_3")
+}],
+"loop": 0,
+"name": &"atacar_arriba",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_derecha_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_derecha_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_derecha_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_derecha_3")
+}],
+"loop": 0,
+"name": &"atacar_derecha",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_izquierda_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_izquierda_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_izquierda_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_atacar_izquierda_3")
+}],
+"loop": 0,
+"name": &"atacar_izquierda",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_abajo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_abajo_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_abajo_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_abajo_3")
+}],
+"loop": 1,
+"name": &"caminar_abajo",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_arriba_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_arriba_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_arriba_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_arriba_3")
+}],
+"loop": 1,
+"name": &"caminar_arriba",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_derecha_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_derecha_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_derecha_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_derecha_3")
+}],
+"loop": 1,
+"name": &"caminar_derecha",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_izquierda_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_izquierda_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_izquierda_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_caminar_izquierda_3")
+}],
+"loop": 1,
+"name": &"caminar_izquierda",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_abajo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_abajo_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_abajo_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_abajo_3")
+}],
+"loop": 0,
+"name": &"derribado_abajo",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_arriba_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_arriba_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_arriba_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_arriba_3")
+}],
+"loop": 0,
+"name": &"derribado_arriba",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_derecha_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_derecha_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_derecha_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_derecha_3")
+}],
+"loop": 0,
+"name": &"derribado_derecha",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_izquierda_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_izquierda_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_izquierda_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_derribado_izquierda_3")
+}],
+"loop": 0,
+"name": &"derribado_izquierda",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_abajo_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_abajo_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_abajo_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_abajo_3")
+}],
+"loop": 0,
+"name": &"herido_abajo",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_arriba_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_arriba_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_arriba_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_arriba_3")
+}],
+"loop": 0,
+"name": &"herido_arriba",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_derecha_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_derecha_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_derecha_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_derecha_3")
+}],
+"loop": 0,
+"name": &"herido_derecha",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_izquierda_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_izquierda_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_izquierda_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_izquierda_3")
+}],
+"loop": 0,
+"name": &"herido_izquierda",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_7")
+}],
+"loop": 0,
+"name": &"muerte_abajo",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_7")
+}],
+"loop": 0,
+"name": &"muerte_arriba",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_7")
+}],
+"loop": 0,
+"name": &"muerte_derecha",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Atlas_explosion_7")
+}],
+"loop": 0,
+"name": &"muerte_izquierda",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_abajo_3")
+}],
+"loop": 1,
+"name": &"quieto_abajo",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_arriba_3")
+}],
+"loop": 1,
+"name": &"quieto_arriba",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_derecha_3")
+}],
+"loop": 1,
+"name": &"quieto_derecha",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Atlas_herido_izquierda_3")
+}],
+"loop": 1,
+"name": &"quieto_izquierda",
+"speed": 1.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i4s4l"]
+radius = 12.0
+
+[node name="Zombie" type="CharacterBody2D" unique_id=40938553]
+z_index = 1
+collision_layer = 2
+collision_mask = 3
+motion_mode = 1
+platform_floor_layers = 0
+platform_wall_layers = 0
+script = ExtResource("1_f2uvp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=483041758]
+position = Vector2(0, -25)
+scale = Vector2(0.18, 0.18)
+sprite_frames = SubResource("SpriteFrames_qt3ek")
+animation = &"quieto_abajo"
+
+[node name="AvisoBlanco" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, -63)
+z_index = 6
+
+[node name="Contorno" type="Polygon2D" parent="AvisoBlanco"]
+color = Color(0.13, 0.13, 0.17, 1)
+polygon = PackedVector2Array(0, -8, 3, -3, 8, 0, 3, 3, 0, 8, -3, 3, -8, 0, -3, -3)
+
+[node name="Luz" type="Polygon2D" parent="AvisoBlanco"]
+color = Color(1, 0.98, 0.86, 1)
+polygon = PackedVector2Array(0, -6, 2, -2, 6, 0, 2, 2, 0, 6, -2, 2, -6, 0, -2, -2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=468725432]
+shape = SubResource("CircleShape2D_i4s4l")
+
+[node name="SonidoAtaque" type="AudioStreamPlayer2D" parent="."]
+bus = &"Efectos"
+stream = ExtResource("audio_SonidoAtaque")
+volume_db = -4.0
+max_distance = 400.0
+
+[node name="SonidoImpacto" type="AudioStreamPlayer2D" parent="."]
+bus = &"Efectos"
+stream = ExtResource("audio_SonidoImpacto")
+volume_db = -2.0
+max_distance = 400.0
+
+[node name="SonidoMuerte" type="AudioStreamPlayer2D" parent="."]
+bus = &"Efectos"
+stream = ExtResource("audio_SonidoMuerte")
+volume_db = -2.0
+max_distance = 400.0
+
+[node name="SonidoPasos" type="AudioStreamPlayer2D" parent="."]
+script = ExtResource("pasos_script")
+bus = &"Efectos"
+stream = ExtResource("pasos")
+volume_db = -8.0
+max_distance = 400.0
+
+[node name="SonidoGrunido" type="AudioStreamPlayer2D" parent="."]
+bus = &"Efectos"
+stream = ExtResource("grunido")
+volume_db = -6.0
+max_distance = 400.0

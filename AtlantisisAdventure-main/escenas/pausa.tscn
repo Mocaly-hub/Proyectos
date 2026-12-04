@@ -1,0 +1,147 @@
+[gd_scene format=3 uid="uid://dpo7a6lkq7g7n"]
+
+[ext_resource type="Script" uid="uid://bycyyyi8j2rob" path="res://scripts/BotonMenuJuego.gd" id="boton"]
+[ext_resource type="AudioStream" uid="uid://bgr28ig8hjdge" path="res://Assets/Sonidos/ui_confirmar.wav" id="click"]
+[ext_resource type="Texture2D" uid="uid://bourwf31qxjj4" path="res://Assets/UI/MenusPausaYDerrota/divisor.png" id="divisor"]
+[ext_resource type="FontFile" uid="uid://dec4ihlhtvkon" path="res://Assets/Fonts/DejaVuSerif-Bold.ttf" id="fuente"]
+[ext_resource type="PackedScene" path="res://escenas/Opciones.tscn" id="opciones"]
+[ext_resource type="Texture2D" uid="uid://c0h8uneae2r6n" path="res://Assets/UI/MenusPausaYDerrota/panel_pausa.png" id="panel"]
+[ext_resource type="Script" uid="uid://ddl6ogvxxjxcp" path="res://scripts/pausa.gd" id="script"]
+
+[ext_resource type="Texture2D" uid="uid://b0opbhhnfj0wr" path="res://Assets/UI/MenusPausaYDerrota/boton_pausa.png" id="menu_interno_1"]
+[ext_resource type="Texture2D" uid="uid://c4oarntqd3rik" path="res://Assets/UI/MenusPausaYDerrota/contorno_seleccion.png" id="menu_interno_2"]
+[ext_resource type="FontFile" uid="uid://dec4ihlhtvkon" path="res://Assets/Fonts/DejaVuSerif-Bold.ttf" id="menu_interno_3"]
+
+[sub_resource type="StyleBoxTexture" id="menu_interno_Focus"]
+texture = ExtResource("menu_interno_2")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxTexture" id="menu_interno_Normal"]
+content_margin_left = 18.0
+content_margin_right = 18.0
+texture = ExtResource("menu_interno_1")
+texture_margin_left = 8.0
+texture_margin_top = 6.0
+texture_margin_right = 8.0
+texture_margin_bottom = 6.0
+
+[sub_resource type="Theme" id="TemaIntegrado"]
+default_font = ExtResource("menu_interno_3")
+default_font_size = 14
+Button/colors/font_color = Color(1, 0.91, 0.7, 1)
+Button/colors/font_focus_color = Color(1, 0.96, 0.82, 1)
+Button/colors/font_hover_color = Color(1, 0.96, 0.82, 1)
+Button/colors/font_pressed_color = Color(1, 0.87, 0.53, 1)
+Button/styles/focus = SubResource("menu_interno_Focus")
+Button/styles/hover = SubResource("menu_interno_Normal")
+Button/styles/normal = SubResource("menu_interno_Normal")
+Button/styles/pressed = SubResource("menu_interno_Normal")
+
+
+[node name="Pausa" type="CanvasLayer" unique_id=1931580733]
+process_mode = 3
+layer = 10
+script = ExtResource("script")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=793134252]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.025, 0.04, 0.64)
+
+[node name="Panel" type="TextureRect" parent="." unique_id=37280254]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.0
+offset_top = -116.0
+offset_right = 108.0
+offset_bottom = 116.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("panel")
+expand_mode = 1
+
+[node name="Titulo" type="Label" parent="Panel" unique_id=1243227761]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 18.0
+offset_right = 204.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 0.91, 0.7, 1)
+theme_override_fonts/font = ExtResource("fuente")
+theme_override_font_sizes/font_size = 22
+text = "Pausa"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Divisor" type="TextureRect" parent="Panel" unique_id=846237085]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 50.0
+offset_right = 174.0
+offset_bottom = 64.0
+mouse_filter = 2
+texture = ExtResource("divisor")
+expand_mode = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1916525870]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -86.0
+offset_top = -49.0
+offset_right = 86.0
+offset_bottom = 97.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 6
+
+[node name="Continuar" type="Button" parent="VBoxContainer" unique_id=927368863]
+custom_minimum_size = Vector2(168, 32)
+layout_mode = 2
+theme = SubResource("TemaIntegrado")
+text = "Continuar"
+script = ExtResource("boton")
+
+[node name="OpcionesBoton" type="Button" parent="VBoxContainer" unique_id=261025222]
+custom_minimum_size = Vector2(168, 32)
+layout_mode = 2
+theme = SubResource("TemaIntegrado")
+text = "Opciones"
+script = ExtResource("boton")
+
+[node name="MenuPrincipal" type="Button" parent="VBoxContainer" unique_id=1699470730]
+custom_minimum_size = Vector2(168, 32)
+layout_mode = 2
+theme = SubResource("TemaIntegrado")
+text = "Menú principal"
+script = ExtResource("boton")
+
+[node name="Salir" type="Button" parent="VBoxContainer" unique_id=1978330583]
+custom_minimum_size = Vector2(168, 32)
+layout_mode = 2
+theme = SubResource("TemaIntegrado")
+text = "Salir"
+script = ExtResource("boton")
+
+[node name="Confirmar" type="AudioStreamPlayer" parent="." unique_id=929592585]
+bus = &"Efectos"
+stream = ExtResource("click")
+volume_db = -10.0
+
+[node name="Opciones" parent="." unique_id=519115595 instance=ExtResource("opciones")]
+visible = false
+
+[connection signal="pressed" from="VBoxContainer/Continuar" to="." method="_on_continuar_pressed"]
+[connection signal="pressed" from="VBoxContainer/OpcionesBoton" to="." method="_on_opciones_pressed"]
+[connection signal="pressed" from="VBoxContainer/MenuPrincipal" to="." method="_on_menu_pressed"]
+[connection signal="pressed" from="VBoxContainer/Salir" to="." method="_on_salir_pressed"]
